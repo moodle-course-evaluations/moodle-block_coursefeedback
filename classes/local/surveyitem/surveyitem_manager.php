@@ -93,19 +93,43 @@ class surveyitem_manager {
     }
 
     /**
+     * Gets the items in the given surveyparts as {@see survey_item} instances.
+     *
+     * @param surveypart[] $surveyparts
+     * @return array<int, survey_item[]>
+     */
+    public static function get_item_dtos_for_surveyparts(array $surveyparts): array {
+        $entities_by_sp_id = self::get_surveyitems_for_surveyparts($surveyparts);
+        $data_by_item_id = utils::array_flatten(
+            self::get_questiondata_for_surveyitems(utils::array_flatten($entities_by_sp_id)),
+            preserve_keys: true
+        );
+
+        $results = [];
+        foreach ($entities_by_sp_id as $sp_id => $entities) {
+            $results[$sp_id] = [];
+            foreach ($entities as $entity) {
+                $results[$sp_id][] = new survey_item(
+                    $entity,
+                    self::get_surveyitemtype($entity),
+                    $data_by_item_id[$entity->get('id')],
+                );
+            }
+        }
+        return $results;
+    }
+
+    /**
      * Fetches the surveyitems for the surveyparts.
      *
      * @param surveypart[] $surveyparts
      * @return array<int, surveyitem[]> [int $surveypartid => [surveyitem $surveyitem]]
      */
     public static function get_surveyitems_for_surveyparts(array $surveyparts): array {
-        $all_items = surveyitem::get_records_list(
-            'surveypartid',
-            array_map(fn($sp) => $sp->get('id'), $surveyparts),
-            sort: 'sortindex ASC'
-        );
+        $sp_ids = array_map(fn($sp) => $sp->get('id'), array_values($surveyparts));
+        $all_items = surveyitem::get_records_list('surveypartid', $sp_ids, sort: 'sortindex ASC');
 
-        $items_by_surveypartid = [];
+        $items_by_surveypartid = array_fill_keys($sp_ids, []);
         foreach ($all_items as $item) {
             $items_by_surveypartid[$item->get('surveypartid')][] = $item;
         }

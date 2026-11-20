@@ -1,0 +1,2 @@
+import{createContext as o,useContext as i}from"react";import a from"@moodle/lms/block_coursefeedback/lang_str";import{jsx as t}from"react/jsx-runtime";var g=o(["en"]);function f(n){let e=i(g)??[];for(let r of e)if(r in n)return n[r];return n.en??Object.values(n)[0]}function p({text:n}){return typeof n=="string"?n:typeof n=="object"&&"identifier"in n&&"component"in n?t(a,{...n}):t("span",{dangerouslySetInnerHTML:{__html:f(n)}})}export{g as LanguageContext,p as Translated};
+//# sourceMappingURL=translated.js.map

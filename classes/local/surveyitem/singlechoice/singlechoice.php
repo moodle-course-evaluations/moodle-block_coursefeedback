@@ -26,10 +26,14 @@
 namespace block_coursefeedback\local\surveyitem\singlechoice;
 
 use block_coursefeedback\local\persistent\response_slot;
+use block_coursefeedback\local\survey\choice_option_vm;
+use block_coursefeedback\local\survey\choice_question_vm;
+use block_coursefeedback\local\survey\survey_item_vm;
 use block_coursefeedback\local\surveyitem\ms_choice\ms_choice;
+use block_coursefeedback\local\surveyitem\survey_item;
 use block_coursefeedback\local\surveyitem\surveyitem_manager;
-use core\lang_string;
 use core\exception\moodle_exception;
+use core\lang_string;
 
 /**
  * Survey item type definition for a single choice question.
@@ -97,5 +101,17 @@ class singlechoice extends ms_choice {
         }
 
         return $template_data;
+    }
+
+    public function to_vm(survey_item $item): survey_item_vm {
+        return new choice_question_vm(
+            'singlechoice',
+            "item_{$item->entity->get('id')}",
+            $item->entity->get('text'),
+            array_map(
+                static fn($option_record) => new choice_option_vm($option_record->id, $option_record->text),
+                array_values($item->additionaldata)
+            )
+        );
     }
 }

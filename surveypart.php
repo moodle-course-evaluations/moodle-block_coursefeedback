@@ -23,12 +23,16 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use block_coursefeedback\local\array_converter\array_converter;
+use block_coursefeedback\local\lang_utils;
 use block_coursefeedback\local\manager\breadcrumbs_manager;
 use block_coursefeedback\local\manager\permission_manager;
 use block_coursefeedback\local\persistent\organization;
 use block_coursefeedback\local\persistent\surveyitem;
 use block_coursefeedback\local\persistent\surveypart;
 use block_coursefeedback\local\survey;
+use block_coursefeedback\local\survey\empty_survey_exception;
+use block_coursefeedback\local\survey\survey_builder;
 use block_coursefeedback\local\survey_freezer;
 use block_coursefeedback\local\surveyitem\surveyitem_manager;
 use block_coursefeedback\local\surveyitem\surveyitemtype;
@@ -178,28 +182,37 @@ foreach ($surveyitems as $surveyitem) {
     $context['surveyitems'][] = $item_context;
 }
 
+$renderer = $PAGE->get_renderer('block_coursefeedback');
+
 echo $OUTPUT->render_from_template('block_coursefeedback/edit_survey', $context);
 
-/** @var block_coursefeedback_renderer $renderer */
-$renderer = $PAGE->get_renderer('block_coursefeedback');
+echo html_writer::empty_tag("hr")
+    . html_writer::start_tag('section')
+    . html_writer::tag("h3", get_string('surveypart_preview', 'block_coursefeedback'), ['class' => 'mb-3']);
+
 try {
-    $survey = survey::for_testing_surveypart($surveypart);
-    $preview_content = $renderer->render_survey($survey);
+    $survey_vm = (new survey_builder())
+        ->add_node($surveypart)
+        ->build();
+
+    echo $renderer->render_from_template('block_coursefeedback/survey', [
+        'props_json' => json_encode([
+            'survey' => array_converter::to_array($survey_vm),
+            'preferred_languages' => lang_utils::get_preferred_languages(),
+        ], JSON_THROW_ON_ERROR),
+    ]);
+} catch (empty_survey_exception $e) {
+    echo html_writer::tag('em', $e->getMessage());
 } catch (moodle_exception $e) {
     // Show message and stacktrace instead.
-    $preview_content = $renderer->render(new notification(
-        message: html_writer::tag("pre", strval($e), ['class' => 'mb-0']),
+    echo $renderer->render(new notification(
+        message: html_writer::tag("pre", s((string) $e), ['class' => 'mb-0']),
         messagetype: notification::NOTIFY_ERROR,
         closebutton: false,
-        title: get_string('surveypart_preview_error', 'block_coursefeedback', $e->getMessage()),
+        title: get_string('surveypart_preview_error', 'block_coursefeedback', s($e->getMessage())),
     ));
+} finally {
+    echo html_writer::end_tag('section');
 }
-
-echo html_writer::tag(
-    "section",
-    html_writer::empty_tag("hr")
-    . html_writer::tag("h3", get_string('surveypart_preview', 'block_coursefeedback'), ['class' => 'mb-3'])
-    . $preview_content
-);
 
 echo $OUTPUT->footer();

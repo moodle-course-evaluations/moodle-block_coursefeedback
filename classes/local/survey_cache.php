@@ -116,7 +116,7 @@ class survey_cache {
             return null;
         }
 
-        $lang = language_manager::find_preferred_language($survey_languages->languages);
+        $lang = lang_utils::find_preferred_language($survey_languages->languages);
 
         // The SE is ongoing or about to be. Fetch the entire survey.
         $survey = $this->get_translated_survey($survey_execution, $lang);
@@ -159,7 +159,7 @@ class survey_cache {
                 return null;
             }
 
-            $lang = language_manager::find_preferred_language($cached_data->languages);
+            $lang = lang_utils::find_preferred_language($cached_data->languages);
 
             // The SE is ongoing or about to be. Fetch the entire survey.
             $survey = $this->get_translated_survey($cached_data->survey_execution, $lang);

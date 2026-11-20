@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/lang_str.tsx"],
+  "sourcesContent": ["import {LangString} from \"./model\";\nimport {useAsync} from \"@moodle/lms/block_coursefeedback/util\";\nimport {loadAmdModule} from \"@moodle/lms/block_coursefeedback/amd\";\n\ntype Props = LangString | (Omit<LangString, \"component\"> & { component?: undefined })\n\nexport default function LangStr({identifier, component = \"core\", a}: Props) {\n    return useAsync(\n        `${identifier}, ${component}`,\n        () => loadAmdModule(\"core/str\")\n            .then(({getString}) => getString(identifier, component, a))\n    );\n}"],
+  "mappings": "AACA,OAAQ,YAAAA,MAAe,wCACvB,OAAQ,iBAAAC,MAAoB,uCAIb,SAARC,EAAyB,CAAC,WAAAC,EAAY,UAAAC,EAAY,OAAQ,EAAAC,CAAC,EAAU,CACxE,OAAOL,EACH,GAAGG,CAAU,KAAKC,CAAS,GAC3B,IAAMH,EAAc,UAAU,EACzB,KAAK,CAAC,CAAC,UAAAK,CAAS,IAAMA,EAAUH,EAAYC,EAAWC,CAAC,CAAC,CAClE,CACJ",
+  "names": ["useAsync", "loadAmdModule", "LangStr", "identifier", "component", "a", "getString"]
+}

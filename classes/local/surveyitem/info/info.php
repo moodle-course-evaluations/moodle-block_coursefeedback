@@ -27,6 +27,9 @@ namespace block_coursefeedback\local\surveyitem\info;
 
 use block_coursefeedback\local\persistent\surveyitem;
 use block_coursefeedback\local\persistent\surveypart;
+use block_coursefeedback\local\survey\static_text_item_vm;
+use block_coursefeedback\local\survey\survey_item_vm;
+use block_coursefeedback\local\surveyitem\survey_item;
 use block_coursefeedback\local\surveyitem\surveyitemtype_with_settings;
 use core\lang_string;
 
@@ -76,5 +79,9 @@ class info extends surveyitemtype_with_settings {
     #[\Override]
     public function should_appear_in_reports(): bool {
         return false;
+    }
+
+    public function to_vm(survey_item $item): survey_item_vm {
+        return new static_text_item_vm($item->entity->get('text'));
     }
 }

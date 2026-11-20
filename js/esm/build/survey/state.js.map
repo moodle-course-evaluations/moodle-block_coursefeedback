@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/survey/state.ts"],
+  "sourcesContent": ["export type SurveyStateValue = string | number | boolean | ReadonlyArray<string> | ReadonlyArray<number> | null;\n\nexport type SurveyNodeState = Readonly<Partial<Record<string, SurveyStateValue>>>;\n\nexport type SurveyState = ReadonlyArray<SurveyNodeState>;\n\nexport function updateSurveyState(\n    state: SurveyState, nodeIndex: number, name: string, value: SurveyStateValue\n): SurveyState {\n    const nodeState = state[nodeIndex] ?? {};\n    return Object.freeze([\n        ...state.slice(0, nodeIndex),\n        Object.freeze({\n            ...nodeState,\n            [name]: value,\n        }),\n        ...state.slice(nodeIndex + 1)\n    ]);\n}\n"],
+  "mappings": "AAMO,SAASA,EACZC,EAAoBC,EAAmBC,EAAcC,EAC1C,CACX,IAAMC,EAAYJ,EAAMC,CAAS,GAAK,CAAC,EACvC,OAAO,OAAO,OAAO,CACjB,GAAGD,EAAM,MAAM,EAAGC,CAAS,EAC3B,OAAO,OAAO,CACV,GAAGG,EACH,CAACF,CAAI,EAAGC,CACZ,CAAC,EACD,GAAGH,EAAM,MAAMC,EAAY,CAAC,CAChC,CAAC,CACL",
+  "names": ["updateSurveyState", "state", "nodeIndex", "name", "value", "nodeState"]
+}

@@ -119,6 +119,9 @@ class array_converter {
      * @throws conversion_exception
      */
     public static function to_array(mixed $instance): mixed {
+        if ($instance instanceof \JsonSerializable) {
+            return $instance->jsonSerialize();
+        }
         if ($instance instanceof \BackedEnum) {
             return $instance->value;
         }

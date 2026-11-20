@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/survey/page.tsx"],
+  "sourcesContent": ["import {SurveyItemVM} from \"@moodle/lms/block_coursefeedback/model\";\nimport {SurveyItem} from \"@moodle/lms/block_coursefeedback/survey/item\";\nimport {SurveyNodeState, SurveyStateValue} from \"@moodle/lms/block_coursefeedback/survey/state\";\n\ntype Props = {\n    items: SurveyItemVM[],\n    state: SurveyNodeState\n    updateState: (name: string, value: SurveyStateValue) => void\n}\n\nexport default function SurveyPage({items, state, updateState}: Props) {\n    return <div className=\"block_coursefeedback-survey-page\">\n        {items.map((item, i) => <SurveyItem key={i} item={item} state={state} updateState={updateState}/>)}\n    </div>;\n}"],
+  "mappings": "AACA,OAAQ,cAAAA,MAAiB,+CAWO,cAAAC,MAAA,oBAFjB,SAARC,EAA4B,CAAC,MAAAC,EAAO,MAAAC,EAAO,YAAAC,CAAW,EAAU,CACnE,OAAOJ,EAAC,OAAI,UAAU,mCACjB,SAAAE,EAAM,IAAI,CAACG,EAAMC,IAAMN,EAACD,EAAA,CAAmB,KAAMM,EAAM,MAAOF,EAAO,YAAaC,GAA1CE,CAAsD,CAAE,EACrG,CACJ",
+  "names": ["SurveyItem", "jsx", "SurveyPage", "items", "state", "updateState", "item", "i"]
+}

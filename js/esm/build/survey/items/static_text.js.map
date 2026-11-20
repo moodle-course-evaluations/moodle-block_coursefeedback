@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../src/survey/items/static_text.tsx"],
+  "sourcesContent": ["import {ItemProps} from \"@moodle/lms/block_coursefeedback/survey/item\";\nimport {StaticTextItemVM} from \"@moodle/lms/block_coursefeedback/model\";\nimport BaseSurveyItem from \"@moodle/lms/block_coursefeedback/survey/items/base_survey_item\";\n\nexport default function StaticTextItem({item}: ItemProps<StaticTextItemVM>) {\n    return <BaseSurveyItem item={item} questionText={item.text}/>;\n}"],
+  "mappings": "AAEA,OAAOA,MAAoB,iEAGhB,cAAAC,MAAA,oBADI,SAARC,EAAgC,CAAC,KAAAC,CAAI,EAAgC,CACxE,OAAOF,EAACD,EAAA,CAAe,KAAMG,EAAM,aAAcA,EAAK,KAAK,CAC/D",
+  "names": ["BaseSurveyItem", "jsx", "StaticTextItem", "item"]
+}

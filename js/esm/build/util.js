@@ -1,0 +1,2 @@
+import{useEffect as o,useState as u}from"react";function y(e,n){let[t,r]=u(e);return o(()=>{n().then(s=>r(s)).catch(s=>r(()=>{throw s}))}),t}function i(e,n){if(e==null)return!1;if(n.endsWith("[]")){let t=n.replace("[]","");return Array.isArray(e)&&e.every(r=>typeof r===t)}return typeof e===n}function p(e,n){return i(e,n)?e:null}export{p as castOrNull,i as isOfType,y as useAsync};
+//# sourceMappingURL=util.js.map

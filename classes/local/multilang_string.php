@@ -139,7 +139,7 @@ class multilang_string implements JsonSerializable {
      * @return string
      */
     public function translate(?string $lang = null): string {
-        foreach (language_manager::iterate_preferred_languages($lang) as $try_lang) {
+        foreach (lang_utils::iterate_preferred_languages($lang) as $try_lang) {
             if (isset($this->translations[$try_lang])) {
                 return $this->translations[$try_lang];
             }

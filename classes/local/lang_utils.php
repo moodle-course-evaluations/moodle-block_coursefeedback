@@ -16,6 +16,9 @@
 
 namespace block_coursefeedback\local;
 
+use block_coursefeedback\local\manager\language_manager;
+use Generator;
+
 /**
  * Utility function dealing with languages.
  *
@@ -70,5 +73,59 @@ class lang_utils {
             $labels[$lang_code] = self::get_language_label($lang_code);
         }
         return $labels;
+    }
+
+    /**
+     * Return the best matching language out of the $available_languages.
+     *
+     * @param string[] $available_languages
+     * @param string|null $preferred_language
+     * @return string
+     */
+    public static function find_preferred_language(array $available_languages, ?string $preferred_language = null): string {
+        $preferred_language ??= current_language();
+
+        $available_languages = array_flip($available_languages);
+
+        foreach (self::iterate_preferred_languages($preferred_language) as $try_lang) {
+            if (isset($available_languages[$try_lang])) {
+                return $try_lang;
+            }
+        }
+
+        // Fall back on the first language we have.
+        return array_key_first($available_languages);
+    }
+
+    /**
+     * Returns a generator that yields the preferred languages in order of preference.
+     *
+     * @return Generator<string>
+     */
+    public static function iterate_preferred_languages(?string $lang = null): Generator {
+        if (!$lang) {
+            $lang = current_language();
+        }
+        // First, we try the current language.
+        yield $lang;
+
+        // Then, the parent languages of the current language.
+        $parent_languages = get_string_manager()->get_language_dependencies($lang);
+        foreach (array_reverse($parent_languages) as $parent_language) {
+            if ($parent_language !== $lang) {
+                yield $parent_language;
+            }
+        }
+
+        // English.
+        yield 'en';
+
+        // Site-wide default language.
+        global $CFG;
+        yield $CFG->lang;
+    }
+
+    public static function get_preferred_languages(?string $lang = null): array {
+        return iterator_to_array(self::iterate_preferred_languages($lang));
     }
 }

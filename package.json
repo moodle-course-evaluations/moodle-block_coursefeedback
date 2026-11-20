@@ -1,0 +1,6 @@
+{
+  "name": "moodle-block_coursefeedback",
+  "dependencies": {
+    "react-error-boundary": "^6.1.7"
+  }
+}

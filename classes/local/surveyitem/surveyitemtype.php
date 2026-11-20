@@ -30,6 +30,7 @@ use block_coursefeedback\local\persistent\response_slot;
 use block_coursefeedback\local\persistent\scale;
 use block_coursefeedback\local\persistent\surveyitem;
 use block_coursefeedback\local\results\results_service;
+use block_coursefeedback\local\survey\survey_item_vm;
 use block_coursefeedback\local\surveyitemtype_answerdata;
 use core\exception\coding_exception;
 use core\lang_string;
@@ -256,5 +257,9 @@ abstract class surveyitemtype {
         }
 
         return reset($values);
+    }
+
+    public function to_vm(survey_item $item): survey_item_vm {
+        throw new coding_exception("Not implemented yet.");
     }
 }
