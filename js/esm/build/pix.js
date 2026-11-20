@@ -1,0 +1,2 @@
+import{loadAmdModule as l}from"./amd";import{useAsync as m}from"@moodle/lms/block_coursefeedback/util";import{jsx as p}from"react/jsx-runtime";function a({name:n,component:e,title:o,className:r}){let t=m(null,()=>l("core/templates").then(({renderPix:s})=>s(n,e??"core",o)));return t?p("span",{className:r,dangerouslySetInnerHTML:{__html:t}}):null}export{a as default};
+//# sourceMappingURL=pix.js.map

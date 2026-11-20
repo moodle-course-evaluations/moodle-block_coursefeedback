@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/util.ts"],
+  "sourcesContent": ["import {useEffect, useState} from \"react\";\n\nexport function useAsync<T, F>(fallback: F, callback: () => Promise<T>): T | F {\n    const [value, setValue] = useState<T | F>(fallback);\n    useEffect(() => {\n        callback()\n            .then(value => setValue(value))\n            .catch(error => setValue(() => {\n                throw error;\n            }));\n    });\n    return value;\n}"],
+  "mappings": "AAAA,OAAQ,aAAAA,EAAW,YAAAC,MAAe,QAE3B,SAASC,EAAeC,EAAaC,EAAmC,CAC3E,GAAM,CAACC,EAAOC,CAAQ,EAAIL,EAAgBE,CAAQ,EAClD,OAAAH,EAAU,IAAM,CACZI,EAAS,EACJ,KAAKC,GAASC,EAASD,CAAK,CAAC,EAC7B,MAAME,GAASD,EAAS,IAAM,CAC3B,MAAMC,CACV,CAAC,CAAC,CACV,CAAC,EACMF,CACX",
+  "names": ["useEffect", "useState", "useAsync", "fallback", "callback", "value", "setValue", "error"]
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/pix.tsx"],
+  "sourcesContent": ["import {loadAmdModule} from \"./amd\";\nimport {useAsync} from \"@moodle/lms/block_coursefeedback/util\";\n\ntype Props = {\n    name: string,\n    component?: string,\n    title?: string,\n    className?: string\n}\n\nexport default function Pix({name, component, title, className}: Props) {\n    const html = useAsync(null, () => loadAmdModule('core/templates')\n        .then(({renderPix}) => renderPix(name, component ?? \"core\", title)));\n\n    return html ? <span className={className} dangerouslySetInnerHTML={{__html: html}}/> : null;\n}"],
+  "mappings": "AAAA,OAAQ,iBAAAA,MAAoB,QAC5B,OAAQ,YAAAC,MAAe,wCAaL,cAAAC,MAAA,oBAJH,SAARC,EAAqB,CAAC,KAAAC,EAAM,UAAAC,EAAW,MAAAC,EAAO,UAAAC,CAAS,EAAU,CACpE,IAAMC,EAAOP,EAAS,KAAM,IAAMD,EAAc,gBAAgB,EAC3D,KAAK,CAAC,CAAC,UAAAS,CAAS,IAAMA,EAAUL,EAAMC,GAAa,OAAQC,CAAK,CAAC,CAAC,EAEvE,OAAOE,EAAON,EAAC,QAAK,UAAWK,EAAW,wBAAyB,CAAC,OAAQC,CAAI,EAAE,EAAK,IAC3F",
+  "names": ["loadAmdModule", "useAsync", "jsx", "Pix", "name", "component", "title", "className", "html", "renderPix"]
+}

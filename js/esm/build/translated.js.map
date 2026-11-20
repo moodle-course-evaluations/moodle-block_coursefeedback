@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/translated.tsx"],
+  "sourcesContent": ["import {AnyText, LangString} from \"./model\";\nimport {createContext, useContext} from \"react\";\nimport LangStr from \"@moodle/lms/block_coursefeedback/lang_str\";\n\nexport const LanguageContext = createContext([\"en\"]);\n\nexport function Translated({text}: { text: AnyText }) {\n    if (typeof text === \"string\") {\n        return text;\n    }\n\n    if (typeof text === \"object\" && \"identifier\" in text && \"component\" in text) {\n        return <LangStr {...text as LangString}/>;\n    }\n\n    const preferredLanguages = useContext(LanguageContext);\n\n    for (const lang of preferredLanguages) {\n        if (lang in text) {\n            return text[lang];\n        }\n    }\n\n    return Object.values(text)[0];\n}"],
+  "mappings": "AACA,OAAQ,iBAAAA,EAAe,cAAAC,MAAiB,QACxC,OAAOC,MAAa,4CAUL,cAAAC,MAAA,oBARR,IAAMC,EAAkBJ,EAAc,CAAC,IAAI,CAAC,EAE5C,SAASK,EAAW,CAAC,KAAAC,CAAI,EAAsB,CAClD,GAAI,OAAOA,GAAS,SAChB,OAAOA,EAGX,GAAI,OAAOA,GAAS,UAAY,eAAgBA,GAAQ,cAAeA,EACnE,OAAOH,EAACD,EAAA,CAAS,GAAGI,EAAmB,EAG3C,IAAMC,EAAqBN,EAAWG,CAAe,EAErD,QAAWI,KAAQD,EACf,GAAIC,KAAQF,EACR,OAAOA,EAAKE,CAAI,EAIxB,OAAO,OAAO,OAAOF,CAAI,EAAE,CAAC,CAChC",
+  "names": ["createContext", "useContext", "LangStr", "jsx", "LanguageContext", "Translated", "text", "preferredLanguages", "lang"]
+}
